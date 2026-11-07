@@ -22,8 +22,8 @@
 <meta name="twitter:image" content="https://gnash.app/assets/og-image.jpg">
 <link rel="icon" href="/assets/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
-<link rel="preload" as="image" type="image/avif" href="/assets/hero-mobile.avif" media="(max-width: 720px)">
-<link rel="preload" as="image" type="image/avif" href="/assets/hero-desktop.avif" media="(min-width: 721px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/hero-mobile.avif" media="(max-width: 734px)">
+<link rel="preload" as="image" type="image/avif" href="/assets/hero-desktop.avif" media="(min-width: 735px)">
 <style>
 :root {
   --green: #34c759;
@@ -58,6 +58,7 @@ a { color: inherit; text-decoration: none; cursor: pointer; }
 
 .hero {
   position: relative;
+  min-height: 100vh;
   min-height: 100svh;
   overflow: hidden;
   display: flex;
@@ -87,95 +88,283 @@ a { color: inherit; text-decoration: none; cursor: pointer; }
   pointer-events: none;
 }
 
+/* Apple .section-welcome .marquee .viewport-content, measured 2026-11-07 */
 .hero__content {
   position: relative;
   z-index: 1;
+  width: 87.5%;
+  max-width: 1260px;
+  margin: 0 auto;
+  padding: 150px 0 80px;
   display: flex;
-  align-items: flex-end;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 32px;
-  padding: 48px clamp(24px, 5vw, 72px);
+  align-items: flex-end;
+  column-gap: 80px;
+  row-gap: 70px;
 }
 
 .hero__text {
-  max-width: 760px;
+  position: relative;
+  min-width: 50%;
 }
 
 .eyebrow {
-  margin: 0 0 12px;
-  color: var(--green);
-  font-size: clamp(21px, 2.1vw, 28px);
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.1428571429;
   font-weight: 600;
-  letter-spacing: 0;
+  letter-spacing: 0.007em;
 }
 
 h1 {
-  margin: 0 0 24px;
-  font-size: clamp(40px, 5.2vw, 68px);
-  line-height: 1.08;
-  letter-spacing: 0;
+  margin: 8px 0 0;
+  font-size: 64px;
+  line-height: 1.0625;
   font-weight: 600;
-  text-wrap: balance;
+  letter-spacing: -0.009em;
 }
 
-.rating {
-  margin: 0 0 10px;
-  font-size: 19px;
-  font-weight: 500;
-  letter-spacing: 0.003em;
-  color: var(--text);
+.support {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin: 8px 0 0;
+  font-size: 17px;
+  line-height: 1.2353641176;
+  font-weight: 600;
+  letter-spacing: -0.022em;
+  white-space: nowrap;
 }
 
-.privacy {
-  display: inline-block;
-  font-size: 16px;
-  letter-spacing: 0.005em;
-  color: var(--text-faint);
-  transition: color 0.15s ease;
+.get {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  column-gap: 34px;
+  margin-bottom: 3px;
+  padding: 10px 10px 10px 24px;
+  font-size: 17px;
+  line-height: 1.2353641176;
+  letter-spacing: -0.022em;
 }
 
-.privacy:hover { color: var(--text-muted); }
+.get::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 0.5px solid rgba(255, 255, 255, 0.12);
+  border-radius: 100vmax;
+  background: rgba(66, 66, 69, 0.6);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+}
 
-.app-store {
-  flex-shrink: 0;
-  display: inline-block;
+.hero__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  -webkit-backdrop-filter: blur(30px);
+  backdrop-filter: blur(30px);
+  -webkit-mask-image: linear-gradient(to top, #000 0%, #000 18%, transparent 50%);
+  mask-image: linear-gradient(to top, #000 0%, #000 18%, transparent 50%);
+  pointer-events: none;
+}
+
+.get__button:focus-visible,
+.privacy a:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+}
+
+.privacy a:focus-visible { border-radius: 4px; }
+
+.get > * { position: relative; }
+
+.get__price { font-weight: 600; }
+
+.get__button {
+  display: grid;
+  place-items: center;
+  width: 37px;
+  height: 37px;
+  border-radius: 50%;
+  background: var(--green);
+  color: #1d1d1f;
   transition: opacity 0.15s ease, transform 0.15s ease;
 }
 
-.app-store img {
-  display: block;
-  height: 56px;
-  width: auto;
+.get__button:hover { opacity: 0.85; }
+.get__button:active { transform: scale(0.95); }
+
+.privacy {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  width: 87.5%;
+  max-width: 1260px;
+  height: 52px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  pointer-events: none;
 }
 
-.app-store:hover { opacity: 0.85; }
-.app-store:active { transform: scale(0.98); }
+.privacy a {
+  pointer-events: auto;
+  font-size: 12px;
+  line-height: 1.3333733333;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+  transition: color 0.15s ease;
+}
 
-@media (max-width: 720px) {
-  .hero__content {
-    flex-direction: column;
-    align-items: center;
+.privacy a:hover { color: var(--text); }
+
+.qr { display: none; }
+
+@media (hover: hover) and (pointer: fine) and (min-width: 1069px) {
+  .get { width: 144px; }
+  .get::before {
+    inset: auto 0 0 auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 28.5px;
+    transition: width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.05s, height 0.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.05s, border-radius 0.4s ease 0.05s;
+  }
+  .get > .get__price,
+  .get > .get__button { transition: opacity 0.2s ease 0.2s; }
+  .get .qr {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    display: block;
+    width: 200px;
+    height: 226px;
+    padding: 16px 16px 14px;
     text-align: center;
-    gap: 20px;
-    padding: 28px 20px;
+    pointer-events: none;
   }
-  .hero__text { max-width: 100%; }
-  .eyebrow {
-    margin-bottom: 8px;
-    font-size: 18px;
+  .qr > * {
+    opacity: 0;
+    transition: opacity 0.12s ease;
   }
-  h1 {
-    margin-bottom: 14px;
-    font-size: 30px;
-    line-height: 1.1;
+  .get:hover::before,
+  .get:focus-within::before {
+    width: 200px;
+    height: 226px;
+    border-radius: 28px;
+    transition: width 0.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s, height 0.4s cubic-bezier(0.3, 0.7, 0.2, 1) 0.1s, border-radius 0.4s ease 0.1s;
   }
-  .rating {
-    margin-bottom: 6px;
-    font-size: 15px;
+  .get:hover > .get__price,
+  .get:hover > .get__button,
+  .get:focus-within > .get__price,
+  .get:focus-within > .get__button {
+    opacity: 0;
+    transition: opacity 0.12s ease;
   }
-  .privacy { font-size: 13px; }
-  .app-store { align-self: center; }
-  .app-store img { height: 44px; }
+  .get:hover .qr,
+  .get:focus-within .qr { pointer-events: auto; }
+  .get:has(.get__button:focus-visible)::before {
+    outline: 2px solid var(--green);
+    outline-offset: 3px;
+  }
+  .get__button:focus-visible { outline: none; }
+  .get:hover .qr > *,
+  .get:focus-within .qr > * {
+    opacity: 1;
+    transition: opacity 0.25s ease 0.3s;
+  }
+}
+
+.qr__code {
+  display: block;
+  padding: 16px;
+  border-radius: 14px;
+  background: #ffffff;
+}
+
+.qr__code svg { display: block; width: 100%; height: auto; }
+
+.qr__caption {
+  display: block;
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.3333733333;
+  letter-spacing: -0.01em;
+  color: var(--text-muted);
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@keyframes fade {
+  from { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .eyebrow, h1, .support, .get { animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+  h1 { animation-delay: 0.08s; }
+  .support { animation-delay: 0.16s; }
+  .get { animation-delay: 0.24s; }
+  .privacy { animation: fade 0.9s ease 0.32s both; }
+}
+
+@media (min-width: 1441px) {
+  .hero__content,
+  .privacy { max-width: 1680px; }
+  .hero__content { column-gap: 120px; }
+}
+
+@media (max-width: 1161px) {
+  .hero__content { padding-bottom: 28px; }
+}
+
+@media (max-width: 1068px) {
+  .hero__text { flex-basis: 100%; }
+  .get { margin-bottom: 0; }
+  .eyebrow { font-size: 24px; line-height: 1.1666666667; letter-spacing: 0.009em; }
+  h1 { font-size: 56px; line-height: 1.0714285714; letter-spacing: -0.005em; }
+}
+
+@media (max-width: 734px) {
+  .hero__content {
+    max-width: 420px;
+    padding: 80px 0 0;
+    row-gap: 20px;
+    text-align: center;
+  }
+  .hero__text { min-width: auto; }
+  .eyebrow { font-size: 21px; line-height: 1.1904761905; letter-spacing: 0.011em; }
+  h1 { font-size: 32px; line-height: 1.125; letter-spacing: 0.004em; }
+  .support {
+    position: relative;
+    top: auto;
+    font-size: 12px;
+    line-height: 1.3333733333;
+    letter-spacing: -0.01em;
+    white-space: normal;
+  }
+  .get {
+    width: 100%;
+    column-gap: 28px;
+    padding: 18px 0;
+    font-size: 14px;
+    line-height: 1.2857742857;
+    letter-spacing: -0.016em;
+  }
+  .get::before {
+    inset: 0 auto;
+    width: 101svw;
+    margin-left: calc(101svw / -2 + 50%);
+    border-radius: 0;
+  }
+  .privacy { max-width: 420px; }
 }
 </style>
 <script type="application/ld+json">
@@ -196,26 +385,36 @@ h1 {
 <body>
 <main class="hero">
   <picture class="hero__bg">
-    <source media="(max-width: 720px)" type="image/avif" srcset="/assets/hero-mobile.avif">
-    <source media="(max-width: 720px)" type="image/webp" srcset="/assets/hero-mobile.webp">
-    <source media="(max-width: 720px)" srcset="/assets/hero-mobile.jpg">
+    <source media="(max-width: 734px)" type="image/avif" srcset="/assets/hero-mobile.avif">
+    <source media="(max-width: 734px)" type="image/webp" srcset="/assets/hero-mobile.webp">
+    <source media="(max-width: 734px)" srcset="/assets/hero-mobile.jpg">
     <source type="image/avif" srcset="/assets/hero-desktop.avif">
     <source type="image/webp" srcset="/assets/hero-desktop.webp">
     <img src="/assets/hero-desktop.jpg" alt="" fetchpriority="high" decoding="async">
   </picture>
+  <div class="hero__scrim"></div>
 
   <div class="hero__content">
     <div class="hero__text">
-      <p class="eyebrow">For smoking, vaping and snus</p>
-      <h1>Ease off nicotine, one break at a time.</h1>
-      <p class="rating">4.8 out of 5 on the App Store</p>
-      <a class="privacy" href="/privacy.html">How Gnash treats your data</a>
+      <p class="eyebrow">Gnash</p>
+      <h1>Ease off nicotine,<br> one break at a time.</h1>
+      <p class="support">Rated 4.8 on the App Store.</p>
     </div>
 
-    <a class="app-store" href="https://apps.apple.com/app/id6757307683" aria-label="Download on the App Store">
-      <img src="/assets/app-store-badge.svg" alt="Download on the App Store" width="180" height="60">
-    </a>
+    <div class="get">
+      <span class="get__price">Free</span>
+      <a class="get__button" href="https://apps.apple.com/app/id6757307683" aria-label="Get Gnash on the App Store">
+        <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4.5v14M5.5 12.5 12 19l6.5-6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+      <a class="qr" href="https://apps.apple.com/app/id6757307683" tabindex="-1" aria-hidden="true">
+        <span class="qr__code"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 29 29" shape-rendering="crispEdges"><path stroke="#1d1d1f" d="M0 0.5h7m1 0h5m2 0h5m2 0h7M0 1.5h1m5 0h1m1 0h2m1 0h2m1 0h2m2 0h1m3 0h1m5 0h1M0 2.5h1m1 0h3m1 0h1m6 0h3m2 0h3m1 0h1m1 0h3m1 0h1M0 3.5h1m1 0h3m1 0h1m1 0h1m2 0h1m5 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 4.5h1m1 0h3m1 0h1m3 0h1m2 0h1m3 0h1m1 0h1m2 0h1m1 0h3m1 0h1M0 5.5h1m5 0h1m2 0h1m1 0h1m2 0h1m4 0h2m1 0h1m5 0h1M0 6.5h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7M8 7.5h1m1 0h6m1 0h3M0 8.5h1m1 0h2m1 0h3m3 0h1m1 0h2m1 0h3m3 0h1m2 0h1m1 0h2M0 9.5h4m1 0h1m1 0h2m1 0h1m4 0h1m3 0h4m1 0h1m3 0h1M4 10.5h3m1 0h2m1 0h1m2 0h1m2 0h1m3 0h2m1 0h1m1 0h2M0 11.5h1m1 0h3m3 0h1m1 0h1m2 0h2m1 0h1m11 0h1M0 12.5h2m2 0h1m1 0h1m8 0h3m5 0h1m1 0h2M2 13.5h1m1 0h1m2 0h3m2 0h2m1 0h1m1 0h3m2 0h1m3 0h3M1 14.5h3m1 0h2m3 0h3m1 0h3m2 0h1m2 0h1m3 0h3M1 15.5h1m5 0h1m1 0h5m2 0h1m1 0h3m3 0h1m2 0h1M3 16.5h1m1 0h2m1 0h2m2 0h1m3 0h1m2 0h3m2 0h2m1 0h1M3 17.5h1m1 0h1m3 0h1m2 0h2m1 0h3m3 0h1m1 0h1m1 0h3M0 18.5h1m1 0h3m1 0h1m2 0h1m6 0h2m2 0h2m2 0h1m1 0h1M2 19.5h1m4 0h6m2 0h1m1 0h2m4 0h1m2 0h1M1 20.5h1m2 0h3m2 0h3m1 0h1m2 0h11M8 21.5h2m2 0h3m2 0h2m1 0h1m3 0h5M0 22.5h7m1 0h1m2 0h1m1 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h2m1 0h1M0 23.5h1m5 0h1m1 0h3m4 0h2m1 0h1m1 0h1m3 0h2m1 0h2M0 24.5h1m1 0h3m1 0h1m3 0h1m1 0h1m1 0h1m2 0h1m2 0h5m1 0h1m1 0h1M0 25.5h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h2m1 0h1m2 0h2m2 0h2m1 0h1M0 26.5h1m1 0h3m1 0h1m1 0h4m1 0h2m1 0h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h1M0 27.5h1m5 0h1m2 0h1m1 0h2m1 0h2m2 0h1m1 0h2m1 0h3m1 0h1M0 28.5h7m1 0h1m5 0h1m1 0h2m1 0h2m2 0h1m3 0h1"/></svg></span>
+        <span class="qr__caption">Scan with your iPhone camera</span>
+      </a>
+    </div>
   </div>
 </main>
+<nav class="privacy">
+  <a href="/privacy.html">How Gnash treats your data</a>
+</nav>
 </body>
 </html>
