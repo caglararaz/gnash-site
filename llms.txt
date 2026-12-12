@@ -1,12 +1,12 @@
 # Gnash
 
-> Gnash is an iOS app for cutting back on nicotine — smoking, vaping, or snus — one break at a time. Instead of demanding you quit cold turkey, it helps you track your use and ease off at your own pace, accompanied by animated Moodballs.
+> Gnash is an iOS app for cutting back on snus and nicotine pouches, one break at a time. Instead of demanding you quit cold turkey, it helps you track your use and ease off at your own pace, accompanied by animated Moodballs.
 
 ## Key facts
 
 - Platform: iOS (iPhone), free to download
 - App Store: https://apps.apple.com/app/id6757307683
-- Works for cigarettes, vaping, and snus
+- Made for snus and nicotine pouches
 - Approach: gradual reduction at your own pace, not cold-turkey quitting
 - Privacy: no account, no analytics, no ads, no trackers. Logs live on the phone and, unless the user turns sync off, in the user's own iCloud, which the developer cannot read. The only things that leave the phone are a timed nudge for the Lock Screen timer, feedback the user chooses to send, and App Store purchases handled by Apple. See https://gnash.app/privacy.html
 - Made by Caglar Araz
