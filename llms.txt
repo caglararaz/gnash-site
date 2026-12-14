@@ -14,4 +14,5 @@
 ## Pages
 
 - [Home](https://gnash.app/): App overview and App Store download link
+- [Danish](https://gnash.app/da/), [Swedish](https://gnash.app/sv/), [Norwegian](https://gnash.app/nb/): The same page in each language
 - [Privacy](https://gnash.app/privacy.html): What the app keeps, where it lives, what leaves the phone, and how to delete it
